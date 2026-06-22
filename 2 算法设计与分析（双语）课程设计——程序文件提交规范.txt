@@ -1,0 +1,105 @@
+算法设计与分析（双语）课程设计 —— 程序文
+件提交规范 
+注意：压缩包须为  zip 格式，文件夹解压后必须仅包含一级与压缩包同名的文件夹 。
+下方给定的文件结构只有  .sh 文件的位置是固定的，其他可以自行更改。
+在评测前，评测程序会优先调用文件夹中的  build.sh 脚本来构建可执行文件（若使用  Java 或 
+Python ，则可以不包含  build.sh ）。在评测过程中，会多次调用  run.sh 脚本来获取调度结果。
+学生程序只需从标准输入读取一个测试实例，并将该实例的调度方案输出到标准输出。评测程序会负责
+将 .in 文件内容传递给学生程序，并将标准输出保存为对应的  .out 文件。
+一、 C/C++  
+1. 只含有  main 文件  
+文件结构：  
+build.sh 示例  
+run.sh 示例  
+输出示例  
+2. 多文件系统（使用  CMake 构建）  
+文件结构：  .
++-- build.sh
++-- run.sh
++-- main.cpp1
+2
+3
+4
+g++ -std=c++17 main.cpp -o main 1
+cd "$(dirname "$0")"
+./main1
+2
+cout << i << " " << s << " " << t << " " << u << " " << F << "\n"; 1
+.
++-- build.sh
++-- run.sh
++-- CMakeLists.txt
++-- main.cpp
++-- src
+    +-- main.cpp1
+2
+3
+4
+5
+6
+7
+build.sh 示例  
+run.sh 示例  
+CMakeLists.txt 示例  
+二、 Java  
+文件结构：  
+build.sh 示例  
+run.sh 示例  
+输出示例  
+三、 Python  
+文件结构：  mkdir -p build && cd build
+cmake ..
+cmake --build .1
+2
+3
+cd "$(dirname "$0")"
+./build/execname1
+2
+cmake_minimum_required(VERSION 3.22)
+project(team1)
+set(CMAKE_CXX_STANDARD 17)
+add_executable(execname
+        src/main.cpp)1
+2
+3
+4
+5
+.
++-- build.sh
++-- run.sh
++-- src
+    +-- Main.java1
+2
+3
+4
+5
+mkdir -p target/classes
+javac -encoding UTF-8 -d target/classes src/Main.java1
+2
+cd "$(dirname "$0")"
+java -cp "./target/classes" Main1
+2
+System.out.println(i + " " + s + " " + t + " " + u + " " + F); 1
+.
++-- run.sh
++-- main.py1
+2
+3
+run.sh 示例  
+输出示例  
+四、流程演示  
+在收到学生提交压缩包后，系统会执行以下代码进行解压：
+在执行学生代码前，若发现下一级目录中存在  build.sh 文件，则系统会执行以下代码：
+在执行学生代码时，系统会执行以下代码：
+其中，case1.in 为某个测试实例的输入文件， case1.out 为学生程序输出调度方案后保存的结果文
+件。输出文件中每一行格式为：
+每个任务编号必须恰好输出一次，不能遗漏或重复，也不要输出额外的调试信息。
+ cd "$(dirname "$0")"
+python3 main.py1
+2
+print(i, s, t, u, F) 1
+unzip 小组编号 .zip 1
+cd 小组编号  && sh build.sh && cd .. 1
+sh 小组编号 /run.sh < /absolute/path/to/input_dir/case1.in > 
+/absolute/path/to/output_dir/case1.out1
+i s_i t_i u_i F_i 1

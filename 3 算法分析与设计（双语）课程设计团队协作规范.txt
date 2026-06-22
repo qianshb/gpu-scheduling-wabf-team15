@@ -1,0 +1,116 @@
+算法分析与设计（双语）课程设计团队协作规
+范 
+推荐使用  GitHub ，若存在网络连接问题，可使用  Gitee 。
+本文档只帮助同学们掌握团队协作中最常用的  Git 协作操作：拉取仓库、更新代码、提交代码、推送代
+码、新建分支、合并分支。只涉及控制台的相关命令，也可以使用  vscode 、 CLion 、 Idea 、 PyCharm 中
+的图形化界面操作（讲解时演示）。
+一、基本约定  
+每个小组使用一个代码仓库，  名组员共同维护。
+建议使用以下分支：
+1. main ：最终稳定版本分支，用于保存最终提交版本；
+2. develop ：小组日常整合分支，用于合并已经完成并确认可运行的代码；
+3. feature/xxx ：个人或具体任务分支，用于完成某个功能或实验。
+日常开发时，不建议直接在  main 分支上修改代码。每位组员应从最新的  develop 分支新建自己的  
+feature 分支，完成后再合并回  develop 。
+二、第一次拉取仓库  
+组长创建  GitHub 或  Gitee 仓库后，将组员加入仓库协作者。组员第一次获取仓库时，使用：
+例如：
+如果仓库中还没有  develop 分支，可以由组长创建：
+三、每天开始前更新代码  
+每次开始写代码前，先更新本地  develop 分支，保证自己基于最新代码开发：
+如果正在自己的功能分支上开发，也可以先更新  develop ，再把最新内容合并到自己的分支：git clone <仓库地址 >
+cd <仓库文件夹 >1
+2
+git clone https://github.com/xxx/algorithm-course-design.git
+cd algorithm-course-design1
+2
+git switch -c develop
+git push -u origin develop1
+2
+git switch develop
+git pull origin develop1
+2
+四、新建自己的功能分支  
+每完成一个任务，建议单独新建一个分支。分支名尽量简短清楚，例如：
+新建分支：
+例如：
+五、提交代码  
+修改完成后，先查看当前改动：
+确认需要提交的文件后，加入暂存区：
+如果确认当前目录下的改动都需要提交，也可以使用：
+然后提交：
+提交信息建议简短说明本次修改内容，常用写法如下：git switch develop
+git pull origin develop
+git switch feature/ 自己的功能名
+git merge develop1
+2
+3
+4
+feature/ov0-input-parser
+feature/0vo-scheduler-core
+feature/0v0-report1
+2
+3
+git switch develop
+git pull origin develop
+git switch -c feature/自己的功能名1
+2
+3
+git switch -c feature/0vo-scheduler-core 1
+git status 1
+git add <文件名 > 1
+git add . 1
+git commit -m "feat: 完成调度算法初版 " 1
+feat: 新功能
+fix: 修复问题
+docs: 修改文档
+style: 调整格式
+refactor: 重构代码
+test: 增加或修改测试1
+2
+3
+4
+5
+6
+六、推送代码  
+第一次推送某个新分支时，使用：
+之后在同一个分支上继续提交，只需要：
+建议每天至少推送一次，避免代码只保存在本地。
+七、合并分支  
+当某个功能完成并测试通过后，可以将功能分支合并回  develop 。
+推荐方式是在  GitHub 或  Gitee 页面上创建  Pull Request / Merge Request ，由其他组员查看后合并。
+如果小组选择在本地命令行合并，可以由一名负责整合的组员执行：
+合并后，其他组员再执行：
+即可获取最新整合后的代码。
+八、遇到冲突怎么办  
+如果合并或更新时出现冲突， Git 会提示哪些文件发生冲突。处理步骤如下：
+1. 打开冲突文件，找到  <<<<<<< 、======= 、>>>>>>> 标记；
+2. 和组员确认应该保留哪部分代码，手动修改为最终版本；
+3. 修改完成后重新提交。
+常用命令：
+如果不确定怎么解决冲突，不要随意删除代码，应先和对应组员沟通。
+九、推荐小组协作流程  
+1. 组长创建仓库，并邀请另外   名组员；
+2. 组长创建  develop 分支；
+3. 每名组员从  develop 新建自己的  feature 分支；
+4. 组员在自己的分支上完成代码、文档或实验结果；git push -u origin feature/ 自己的功能名 1
+git push 1
+git switch develop
+git pull origin develop
+git merge feature/ 自己的功能名
+git push origin develop1
+2
+3
+4
+git switch develop
+git pull origin develop1
+2
+git status
+git add <已解决冲突的文件 >
+git commit -m "fix: 解决分支合并冲突 "1
+2
+3
+5. 完成后提交并推送自己的分支；
+6. 小组检查无误后，将  feature 分支合并到  develop ；
+7. 最终版本确认后，再将  develop 合并到  main ，作为课程设计最终提交版本。
+ 
